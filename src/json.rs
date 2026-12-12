@@ -41,7 +41,7 @@ mod tests {
     #[test]
     fn test_serde_error_err() {
         let json = json!({
-            "message": "This is heresy!",
+            "message": "Hello, World!",
             "fails": 0
         });
         let input: &str = &serde_json::to_string_pretty(&json.clone()).unwrap();
