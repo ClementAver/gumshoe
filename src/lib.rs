@@ -4,6 +4,8 @@ mod json;
 mod macros;
 mod message;
 mod result;
+#[cfg(feature = "tracing")]
+mod tracing;
 
 pub use error::Error;
 #[cfg(feature = "json")]
