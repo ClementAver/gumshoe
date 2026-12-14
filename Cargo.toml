@@ -4,12 +4,22 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
+backtrace = ["dep:backtrace"]
 json = ["dep:serde_json"]
+tracing = ["dep:tracing"]
+trace_level = ["tracing"]
+debug_level = ["tracing"]
+info_level = ["tracing"]
+warn_level = ["tracing"]
+error_level = ["tracing"]
+
+
 
 [dependencies.backtrace]
 version = "0.3"
 default-features = false
 features = ["std"]
+optional = true
 
 [dependencies.serde_json]
 version = "1.0"
@@ -17,7 +27,18 @@ default-features = false
 features = ["alloc"]
 optional = true
 
+[dependencies.tracing]
+version = "0.1.44"
+default-features = false
+features = []
+optional = true
+
 [dev-dependencies.serde]
 version = "1.0"
 default-features = false
 features = ["derive"]
+
+[dev-dependencies.tracing-subscriber]
+version = "0.3.23"
+default-features = false
+features = ["fmt"]

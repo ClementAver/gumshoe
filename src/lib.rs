@@ -4,7 +4,10 @@ mod json;
 mod macros;
 mod message;
 mod result;
+#[cfg(feature = "tracing")]
+mod tracing;
 
 pub use error::Error;
-pub use message::Message;
+#[cfg(feature = "json")]
+pub use json::WithJsonContext;
 pub use result::Result;
