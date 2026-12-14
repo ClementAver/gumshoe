@@ -44,7 +44,7 @@ mod tests {
             "fails": 0
         });
         let input: &str = &serde_json::to_string_pretty(&json.clone()).unwrap();
-        let error: Result<Factice, Error<Message>> =
+        let error: Result<Factice, Error> =
             serde_json::from_str(input).map_err(|err| err.context(input));
         println!("{}", error.unwrap_err());
     }
