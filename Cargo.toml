@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
+backtrace = ["dep:backtrace"]
 json = ["dep:serde_json"]
 tracing = ["dep:tracing"]
 trace_level = ["tracing"]
@@ -18,6 +19,7 @@ error_level = ["tracing"]
 version = "0.3"
 default-features = false
 features = ["std"]
+optional = true
 
 [dependencies.serde_json]
 version = "1.0"
