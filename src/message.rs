@@ -24,7 +24,6 @@ impl Error for Message {}
 mod tests {
     use super::*;
 
-    #[ignore]
     #[test]
     fn test_message_new() {
         println!("{}", Message::new("This is heresy!"))

@@ -1,4 +1,4 @@
-use crate::{Error};
+use crate::Error;
 
 impl WithJsonContext for serde_json::Error {
     fn context(self, json: &str) -> Error {

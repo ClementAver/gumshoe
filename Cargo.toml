@@ -13,8 +13,6 @@ info_level = ["tracing"]
 warn_level = ["tracing"]
 error_level = ["tracing"]
 
-
-
 [dependencies.backtrace]
 version = "0.3"
 default-features = false
