@@ -1,3 +1,3 @@
-use crate::{Error, Message};
+use crate::{Error};
 
-pub type Result<T> = std::result::Result<T, Error<Message>>;
+pub type Result<T> = std::result::Result<T, Error>;

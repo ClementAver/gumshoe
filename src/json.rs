@@ -1,28 +1,27 @@
-use crate::{Error, Message};
+use crate::{Error};
 
-impl<'a> WithJsonContext<'a> for serde_json::Error {
-    fn context(self, json: &str) -> Error<Message> {
+impl WithJsonContext for serde_json::Error {
+    fn context(self, json: &str) -> Error {
         // line and column return 0 when the error didn't come from parsing input text
         if self.line() == 0 {
-            return Error::from(Message::new(self.to_string()));
+            return Error::message(self.to_string());
         }
         let corpus_delicti = json
             .lines()
             .nth(self.line() - 1)
             .unwrap_or("failed to get the line");
-        Error::from(Message::new(format!(
+        Error::message(format!(
             "{}\n{}\n{:>width$}",
             self,
             corpus_delicti,
             "^",
             width = self.column()
-        )))
+        ))
     }
 }
 
-#[allow(unused)]
-pub trait WithJsonContext<'a> {
-    fn context(self, json: &str) -> Error<Message>;
+pub trait WithJsonContext {
+    fn context(self, json: &str) -> Error;
 }
 
 #[cfg(test)]

@@ -1,11 +1,13 @@
+use std::borrow::Cow;
 use std::error::Error;
 use std::fmt::Display;
 
 #[derive(Debug)]
-pub struct Message(String);
+#[non_exhaustive]
+pub(crate) struct Message(pub(crate) Cow<'static, str>);
 
 impl Message {
-    pub(crate) fn new(text: impl Into<String>) -> Self {
+    pub(crate) fn new(text: impl Into<Cow<'static, str>>) -> Self {
         Self(text.into())
     }
 }

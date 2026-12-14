@@ -5,21 +5,21 @@ use backtrace::Backtrace;
 use std::fmt::{Debug, Display, Formatter};
 
 #[derive(Debug)]
-pub struct Error<T: std::error::Error> {
-    inner: T,
+pub struct Error {
+    inner: Box<dyn std::error::Error + 'static>,
     backtrace: Backtrace,
 }
 
-impl<T: std::error::Error> Display for Error<T> {
+impl Display for Error {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}\n{:?}", self.inner, self.backtrace)
     }
 }
 
-impl<T: std::error::Error> From<T> for Error<T> {
+impl<T: std::error::Error + 'static> From<T> for Error {
     fn from(error: T) -> Self {
         let error = Self {
-            inner: error,
+            inner: Box::new(error),
             backtrace: Backtrace::new(),
         };
         #[cfg(feature = "tracing")]
@@ -28,10 +28,20 @@ impl<T: std::error::Error> From<T> for Error<T> {
     }
 }
 
-impl Error<Message> {
-    pub fn message(text: impl Into<String>) -> Self {
+impl Error {
+    pub fn static_message(text: &'static str) -> Self {
         let error = Self {
-            inner: Message::new(text),
+            inner: Box::new(Message::new(text)),
+            backtrace: Backtrace::new(),
+        };
+        #[cfg(feature = "tracing")]
+        alert(&error.to_string());
+        error
+    }
+
+    pub fn message(text: String) -> Self {
+        let error = Self {
+            inner: Box::new(Message::new(text)),
             backtrace: Backtrace::new(),
         };
         #[cfg(feature = "tracing")]
@@ -47,6 +57,6 @@ mod tests {
     #[ignore]
     #[test]
     fn test_error_message() {
-        println!("{}", Error::message("This is heresy!"));
+        println!("{}", Error::static_message("This is heresy!"));
     }
 }
