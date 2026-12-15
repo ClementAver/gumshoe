@@ -68,11 +68,11 @@ mod tests {
 
     #[test]
     fn test_error_message() {
-        println!("{}", Error::message("This is heresy!".to_owned()));
+        println!("{}", Error::message("error message".to_owned()));
     }
 
     #[test]
     fn test_error_static_message() {
-        println!("{}", Error::static_message("This is heresy!"));
+        println!("{}", Error::static_message("error message"));
     }
 }

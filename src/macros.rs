@@ -1,5 +1,5 @@
 #[macro_export]
-macro_rules! error {
+macro_rules! snap {
    ($message:literal) => {
         $crate::Error::static_message($message)
     };
@@ -9,7 +9,7 @@ macro_rules! error {
 }
 
 #[macro_export]
-macro_rules! bail {
+macro_rules! stakeout {
    ($message:literal) => {
         return Err($crate::Error::static_message($message))
     };
@@ -23,52 +23,52 @@ mod tests {
     use crate::Result;
 
     #[test]
-    fn test_error_macro() {
-        let result = error!("This is heresy!");
-        assert!(result.to_string().starts_with("This is heresy!"));
+    fn test_snap_macro() {
+        let result = snap!("error message");
+        assert!(result.to_string().starts_with("error message"));
 
-        let result = error!("This is {}!", "heresy");
-        assert!(result.to_string().starts_with("This is heresy!"));
+        let result = snap!("error {}", "message");
+        assert!(result.to_string().starts_with("error message"));
     }
 
     #[test]
-    fn test_bail_macro() {
-        let result = bail_static();
+    fn test_stakeout_macro() {
+        let result = stakeout_static();
         assert!(result.is_err());
         assert!(
             result
                 .unwrap_err()
                 .to_string()
-                .starts_with("This is heresy!")
+                .starts_with("error message")
         );
 
-        let result = bail_formatted();
+        let result = stakeout_formatted();
         assert!(result.is_err());
         assert!(
             result
                 .unwrap_err()
                 .to_string()
-                .starts_with("This is heresy!")
+                .starts_with("error message")
         );
     }
 
     #[test]
-    fn test_bail_returns_early() {
-        assert!(bail_returns_early(true).is_err());
-        assert!(bail_returns_early(false).is_ok());
+    fn test_stakeout_returns_early() {
+        assert!(stakeout_returns_early(true).is_err());
+        assert!(stakeout_returns_early(false).is_ok());
     }
 
-    fn bail_static() -> Result<()> {
-        bail!("This is heresy!");
+    fn stakeout_static() -> Result<()> {
+        stakeout!("error message");
     }
 
-    fn bail_formatted() -> Result<()> {
-        bail!("This is {}!", "heresy");
+    fn stakeout_formatted() -> Result<()> {
+        stakeout!("error {}", "message");
     }
 
-    fn bail_returns_early(should_bail: bool) -> Result<()> {
-        if should_bail {
-            bail!("early return");
+    fn stakeout_returns_early(should_stakeout: bool) -> Result<()> {
+        if should_stakeout {
+            stakeout!("early return");
         }
         Ok(())
     }

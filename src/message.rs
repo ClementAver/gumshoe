@@ -26,6 +26,6 @@ mod tests {
 
     #[test]
     fn test_message_new() {
-        println!("{}", Message::new("This is heresy!"))
+        println!("{}", Message::new("error message"))
     }
 }

@@ -22,6 +22,6 @@ mod tests {
     fn test_alert() {
         tracing_subscriber::fmt::init();
 
-        let _ = Error::static_message("This is heresy!");
+        let _ = Error::static_message("error message");
     }
 }
